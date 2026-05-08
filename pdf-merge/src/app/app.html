@@ -14,18 +14,24 @@
       style="width: 400px"
     />
     <button (click)="removePdf(i)">Remove</button>
-    <span
-      *ngIf="pdf.status === 'pending'"
-      style="color: gray"
-    >
-      {{ pdf.progress }}%
-    </span>
-    <span *ngIf="pdf.status === 'success'" style="color: green">
-      success ({{ pdf.sizeMB }} MB)
-    </span>
-    <span *ngIf="pdf.status === 'error'" style="color: red">
-      failed — {{ pdf.errorMessage }}
-    </span>
+    @if (pdf.status === 'pending') {
+
+      <span style="color: gray">
+        {{ pdf.progress }}%
+      </span>
+    }
+    @if (pdf.status === "success") {
+
+      <span style="color: green">
+        success ({{ pdf.sizeMB }} MB)
+      </span>
+    }
+    @if (pdf.status === "error") {
+
+      <span style="color: red">
+        failed — {{ pdf.errorMessage }}
+      </span>
+    }
   </div>
 
   <div class="merge-controls">
@@ -35,15 +41,20 @@
   </div>
 
   <!-- Merge progress -->
-  <div *ngIf="merging" class="progress-container">
-    <p>Merging... {{ mergeProgress }}%</p>
-    <progress [value]="mergeProgress" max="100"></progress>
-  </div>
+   @if (merging) {
+     <div class="progress-container">
+       <p>Merging... {{ mergeProgress }}%</p>
+       <progress [value]="mergeProgress" max="100"></progress>
+     </div>
+
+   }
 
   <!-- Result actions -->
-  <div *ngIf="mergedPdf && !merging" class="result-actions">
-    <h3>Merge Complete!</h3>
-    <button (click)="viewMergedPdf()">View PDF</button>
-    <button (click)="downloadMergedPdf()">Download PDF</button>
-  </div>
+   @if (mergedPdf && !merging) {
+     <div class="result-actions">
+       <h3>Merge Complete!</h3>
+       <button (click)="viewMergedPdf()">View PDF</button>
+       <button (click)="downloadMergedPdf()">Download PDF</button>
+     </div>
+   }
 </div>
